@@ -154,7 +154,7 @@ Tr8n.Translator.prototype = {
         method: 'post'
       });
     } else {
-      Tr8n.Utils.update('tr8n_votes_for_' + translation_id, `${Tr8n.mountPoint}translations/vote`, {
+      Tr8n.Utils.update('tr8n_votes_for_' + translation_id, `${Tr8n.mountPoint}/translations/vote`, {
         parameters: {
           translation_id: translation_id,
           vote: vote,
