@@ -186,6 +186,11 @@ Tr8n::Engine.routes.draw do
 #    get "/api/v1/#{ctrl}/:action", :to => "api/v1/#{ctrl}##{action}"
 #  end
 
-  get "/api/v1/language/translate.js", :to => 'api/v1/language#translate'
+  # Both verbs, and no literal '.js': the client SDK's two callers are a <script src> built by
+  # tr8n_client_sdk_tag ("#{mount_point}/api/v1/language/translate?cache=true&...", extensionless)
+  # and Tr8n::Proxy, which GETs the same URL and PUTs its missing translation keys back to it.
+  # Rails appends (.:format) on its own, so .js still resolves for anything that asks for it.
+  match '/api/v1/language/translate', :to => 'api/v1/language#translate', :via => [:get, :put]
+
   get '/', :to => 'home#index'
 end

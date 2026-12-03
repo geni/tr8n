@@ -24,7 +24,7 @@
 Tr8n.Proxy = function(options) {
   var self = this;
   this.options = options;
-  this.options['url'] = this.options['url'] || `${Tr8n.mount_point}/api/v1/language/translate`;
+  this.options['url'] = this.options['url'] || `${Tr8n.mountPoint}/api/v1/language/translate`;
   this.options['scheduler_interval'] = this.options['scheduler_interval'] || 20000;
   this.logger_enabled = false;
   this.missing_translations_locked = false;
