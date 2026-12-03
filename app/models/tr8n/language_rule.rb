@@ -41,7 +41,12 @@
 class Tr8n::LanguageRule < ApplicationRecord
 
   belongs_to :language
-  belongs_to :translator
+  # optional because a language's *default* rules have no author: Tr8n::Language#reset_language_rules!
+  # creates them straight from <rule_class>.default_rules_for, with no translator, and translator_id is
+  # nullable for exactly that.  belongs_to is required by default on Rails 8, so without this every
+  # one of those creates failed validation and silently wrote nothing -- seeding a language left it
+  # with no numeric, gender, gender-list or date rules at all.
+  belongs_to :translator, optional: true
 
   serialize :definition, :type => Object, :coder => YAML
 
