@@ -24,6 +24,13 @@
 module Tr8n::HelperMethods
   include Tr8n::CommonMethods
 
+  # Route helpers in this module, and in the partials it renders, must go through the mounted
+  # `tr8n.` proxy rather than being spelled bare.  Tr8n::Engine is an isolated engine, but these
+  # helpers are mixed into *every* view, so a bare named-route helper is looked up in whichever
+  # route set is rendering -- the host application's, whenever an application view calls one of
+  # them.  Two ways that goes wrong: a name only the engine defines raises NoMethodError
+  # (`language_switch_path` from the host's own language chooser), and a name the host *also*
+  # defines -- `login`, `logout`, `home` -- quietly answers the host's URL instead of ours.
   def tr8n_scripts_tag(opts = {})
     render(:partial => '/tr8n/common/scripts', :locals => {:opts => opts})
   end
@@ -120,7 +127,7 @@ module Tr8n::HelperMethods
     return unless Tr8n::Config.current_translator.enable_inline_translations?
 
     link_to(image_tag('tr8n/translate_icn.gif', :style => "vertical-align:middle; border: 0px;", :title => search),
-           phrases_path(:search => search, :phrase_type => phrase_type, :phrase_status => phrase_status)).html_safe
+           tr8n.phrases_path(:search => search, :phrase_type => phrase_type, :phrase_status => phrase_status)).html_safe
   end
 
   def tr8n_style_attribute_tag(attr_name = 'float', default = 'right', lang = Tr8n::Config.current_language)
@@ -168,7 +175,7 @@ module Tr8n::HelperMethods
 
     if linked
       html << link_to(name,
-                      language_switch_path(
+                      tr8n.language_switch_path(
                         :language_action => :switch_language,
                         :locale => lang.locale,
                         :source_url => opts[:source_url]
@@ -519,7 +526,7 @@ private
     html = "<ul class='section_list'>"
     sections.each do |section|
       html << "<li class='section_list_item'>"
-      html << link_to(tr(section.label, section.description), phrases_path(:section_key => section.key))
+      html << link_to(tr(section.label, section.description), tr8n.phrases_path(:section_key => section.key))
       html << link_to(image_tag('tr8n/bullet_go.png', :style => 'border:0px; vertical-align:middle'), section.data[:link]) if section.data[:link]
 
       if section.children.size > 0
