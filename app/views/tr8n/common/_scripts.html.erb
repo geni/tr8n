@@ -9,7 +9,13 @@
     <%= stylesheet_link_tag('tr8n/keyboard_1_49.css') -%>
   <% end %>
 
-  <%= stylesheet_link_tag("tr8n/components.css") %>
+<%# components.css does NOT belong here.  This partial is what a host app renders on every one
+    of its pages (tr8n_scripts_tag), and components.css is a copy of Geni's utility classes --
+    .strong, .small, .quiet, .flt_r, .button, .field, .pagination, 86 of them, none namespaced.
+    Linked from here it lands last in the host's cascade and silently overrides the host's own
+    rules for 78 of those names.  It belongs to tr8n's own pages, so layouts/tr8n/_html_head
+    links it (as it did before 4dfc0a6e) and test/dummy's layout links it for the dummy app.
+    Only sheets that style tr8n's injected widgets -- tr8n.css, the keyboard -- go here. %>
   <%= stylesheet_link_tag('tr8n/tr8n.css' ) -%>
   <%= javascript_include_tag('tr8n/main.js', :nonce => true) -%>
 

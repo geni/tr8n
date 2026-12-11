@@ -9,6 +9,11 @@
     <%= csp_meta_tag %>
     <%= tr8n_scripts_tag %>
 
+    <%# The dummy app has no stylesheets of its own, so it opts into tr8n's utility classes
+        the way a host app would.  tr8n_scripts_tag must not link these for it -- see the note
+        in tr8n/common/_scripts. %>
+    <%= stylesheet_link_tag("tr8n/components.css") %>
+
     <%= yield :head %>
 
     <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
