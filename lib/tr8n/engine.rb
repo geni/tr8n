@@ -38,6 +38,19 @@ module Tr8n
     config.to_prepare do
       ::ApplicationController.include Tr8n::Concerns::ControllerMethods
 
+      # Lets a cached record the Rails 2.3 app wrote be read here instead of raising, being
+      # thrown away and rewritten on every read.  See lib/tr8n/active_dumper.rb for what that
+      # costs and why ._load has to build the record with .instantiate.
+      #
+      # The same list the 2.3 branch walks in its init.rb, so the two apps install the dumper on
+      # the same classes.  It has to be installed here rather than from an initializer or on a
+      # base class: these models inherit the *host app's* ApplicationRecord -- `class
+      # Tr8n::TranslationSource < ApplicationRecord` is a compact definition, so Tr8n is not in
+      # the lexical scope and the constant resolves to ::ApplicationRecord, not to
+      # Tr8n::ApplicationRecord -- and a reloaded class in development is a new object that would
+      # otherwise lose the extend.
+      Tr8n::Config.models.each {|model| model.extend(Tr8n::ActiveDumper) }
+
       WillFilter.configure do |config|
         config.table_name_prefix = 'wf' unless Rails.env.test?
       end
