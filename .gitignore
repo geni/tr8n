@@ -18,4 +18,5 @@ restart.txt
 Thumbs.db
 .tmp*
 tmp/*
+vendor
 vendor/**
