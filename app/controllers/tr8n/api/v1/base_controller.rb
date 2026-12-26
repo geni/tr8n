@@ -25,6 +25,7 @@ class Tr8n::Api::V1::BaseController < ApplicationController
 
 
   before_action :check_api_enabled
+  before_action :check_guest_user_write
 
 
   if Tr8n::Config.api_skip_before_actions.any?
@@ -47,6 +48,13 @@ private
 
   def check_guest_user
     sanitize_api_response({:guest => true}) if tr8n_current_user_is_guest?
+  end
+
+  # logged out users may read through the api, but may not register keys or submit translations
+  def check_guest_user_write
+    return if request.get? or request.head?
+    return unless tr8n_current_user_is_guest?
+    sanitize_api_response({error: 'You must be logged in to perform this operation'})
   end
 
   def tr8n_current_user
