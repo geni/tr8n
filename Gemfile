@@ -26,7 +26,6 @@ group :development, :test do
 end
 
 group :vscode do
-  gem 'debase',         :require => false
-  gem 'ruby-debug-ide', :require => false
-  gem 'solargraph',     :require => false
+# Install these gems locally with:
+#   gem update --system 3.4.22 && gem install debase debug ruby-debug-ide solargraph
 end
