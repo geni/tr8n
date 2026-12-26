@@ -95,10 +95,10 @@ private
   end
 
   def sanitize_api_response(response)
-    if Tr8n::Config.api[:response_encoding] == "xml"
-      render(:text => response.to_xml)
+    if Tr8n::Config.api[:response_encoding] == 'xml'
+      render(xml: response.to_xml)
     else
-      render(:text => response.to_json)
+      render(json: response.to_json)
     end
   end
 
